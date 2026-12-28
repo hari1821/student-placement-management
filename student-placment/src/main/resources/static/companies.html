@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Company Management</h1>
+
+        <h2>Add Company</h2>
+
+        <form id="companyForm">
+
+            <input type="text" id="companyName"
+                placeholder="Company Name" required>
+
+            <input type="text" id="industry"
+                placeholder="Industry" required>
+
+            <input type="text" id="location"
+                placeholder="Location" required>
+
+            <input type="text" id="website"
+                placeholder="Website">
+
+            <input type="email" id="hrEmail"
+                placeholder="HR Email">
+
+            <input type="text" id="contactNumber"
+                placeholder="Contact Number">
+
+            <textarea id="description"
+                placeholder="Company Description"></textarea>
+
+            <button type="submit">Add Company</button>
+
+        </form>
+
+        <p id="companyMessage"></p>
+
+        <h2>All Companies</h2>
+
+        <input type="text" id="searchCompany"
+            placeholder="Search company">
+
+        <button onclick="searchCompanies()">Search</button>
+
+        <div id="companyList"></div>
+
+        <a href="dashboard.html">Back to Dashboard</a>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
