@@ -517,3 +517,95 @@ async function deleteCompany(id) {
     }
 
 }
+// PLACEMENT DRIVE DISPLAY
+
+async function loadDrives() {
+
+    const driveList = document.getElementById("driveList");
+
+    if (!driveList) return;
+
+    try {
+
+        const response = await fetch("/api/drives/open");
+
+        if (!response.ok) {
+            throw new Error("Unable to load placement drives");
+        }
+
+        const drives = await response.json();
+
+        driveList.innerHTML = "";
+
+        if (drives.length === 0) {
+            driveList.textContent = "No open placement drives available.";
+            return;
+        }
+
+        drives.forEach(drive => {
+
+            const card = document.createElement("div");
+
+            const title = document.createElement("h2");
+            title.textContent = drive.jobTitle;
+
+            const company = document.createElement("p");
+            company.textContent = "Company: " + drive.companyName;
+
+            const packageInfo = document.createElement("p");
+            packageInfo.textContent = "Package: " + drive.packageLpa + " LPA";
+
+            const cgpa = document.createElement("p");
+            cgpa.textContent = "Minimum CGPA: " + drive.minimumCgpa;
+
+            const department = document.createElement("p");
+            department.textContent = "Department: " + drive.allowedDepartment;
+
+            const button = document.createElement("button");
+            button.textContent = "Check Eligibility";
+
+            const result = document.createElement("p");
+
+            button.addEventListener("click", async () => {
+
+                try {
+
+                    const eligibilityResponse = await fetch(
+                        "/api/drives/" + drive.id + "/eligibility"
+                    );
+
+                    const data = await eligibilityResponse.json();
+
+                    result.textContent = data.message;
+
+                } catch (error) {
+
+                    result.textContent = "Unable to check eligibility.";
+
+                }
+
+            });
+
+            card.appendChild(title);
+            card.appendChild(company);
+            card.appendChild(packageInfo);
+            card.appendChild(cgpa);
+            card.appendChild(department);
+            card.appendChild(button);
+            card.appendChild(result);
+
+            driveList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        driveList.textContent = error.message;
+
+    }
+
+}
+
+if (document.getElementById("driveList")) {
+    loadDrives();
+}
