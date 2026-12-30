@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications</title>
+    <link rel="stylesheet" href="css/student-pages.css">
+</head>
+
+<body>
+
+<header class="page-header">
+    <h2>Student Placement Portal</h2>
+
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">My Profile</a>
+        <a href="drives.html">Placement Drives</a>
+        <a href="companies.html">Companies</a>
+        <a href="applications.html">My Applications</a>
+        <a href="#" id="logoutButton">Logout</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <h1>My Applications</h1>
+    <p>Track all your placement applications.</p>
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <h3>Total Applications</h3>
+            <h2 id="totalApplications">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Applied</h3>
+            <h2 id="appliedCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Shortlisted</h3>
+            <h2 id="shortlistedCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Selected</h3>
+            <h2 id="selectedCount">0</h2>
+        </div>
+
+    </section>
+
+    <section class="content-panel">
+
+        <div class="section-title">
+            <h2>Application History</h2>
+
+            <select id="statusFilter">
+                <option value="ALL">All Applications</option>
+                <option value="APPLIED">Applied</option>
+                <option value="SHORTLISTED">Shortlisted</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="SELECTED">Selected</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Role</th>
+                        <th>Package</th>
+                        <th>Application Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationsTable">
+                    <tr>
+                        <td colspan="5">Loading applications...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <p id="applicationMessage"></p>
+
+    </section>
+
+</main>
+
+<script src="js/applications.js"></script>
+
+</body>
+</html>

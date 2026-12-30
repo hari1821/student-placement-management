@@ -6,9 +6,11 @@ import org.springframework.web.bind.annotation.*;
 
 import com.mits.student_placment.dto.PlacementDriveRequest;
 import com.mits.student_placment.dto.PlacementDriveResponse;
-import com.mits.student_placment.service.PlacementDriveService;
-import jakarta.servlet.http.HttpSession;
 import com.mits.student_placment.dto.EligibilityResponse;
+import com.mits.student_placment.service.PlacementDriveService;
+
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/drives")
@@ -16,16 +18,14 @@ public class PlacementDriveController {
 
     private final PlacementDriveService driveService;
 
-    public PlacementDriveController(
-            PlacementDriveService driveService) {
-
+    public PlacementDriveController(PlacementDriveService driveService) {
         this.driveService = driveService;
     }
 
     // ADD DRIVE
     @PostMapping
     public PlacementDriveResponse addDrive(
-            @RequestBody PlacementDriveRequest request) {
+            @Valid @RequestBody PlacementDriveRequest request) {
 
         return driveService.addDrive(request);
     }
@@ -33,7 +33,6 @@ public class PlacementDriveController {
     // GET ALL DRIVES
     @GetMapping
     public List<PlacementDriveResponse> getAllDrives() {
-
         return driveService.getAllDrives();
     }
 
@@ -49,7 +48,7 @@ public class PlacementDriveController {
     @PutMapping("/{id}")
     public PlacementDriveResponse updateDrive(
             @PathVariable Long id,
-            @RequestBody PlacementDriveRequest request) {
+            @Valid @RequestBody PlacementDriveRequest request) {
 
         return driveService.updateDrive(id, request);
     }
@@ -66,7 +65,6 @@ public class PlacementDriveController {
     // GET OPEN DRIVES
     @GetMapping("/open")
     public List<PlacementDriveResponse> getOpenDrives() {
-
         return driveService.getOpenDrives();
     }
 
@@ -77,18 +75,19 @@ public class PlacementDriveController {
 
         return driveService.searchDrives(title);
     }
+
     // CHECK LOGGED-IN STUDENT ELIGIBILITY
-@GetMapping("/{id}/eligibility")
-public EligibilityResponse checkEligibility(
-        @PathVariable Long id,
-        HttpSession session) {
+    @GetMapping("/{id}/eligibility")
+    public EligibilityResponse checkEligibility(
+            @PathVariable Long id,
+            HttpSession session) {
 
-    Long studentId = (Long) session.getAttribute("studentId");
+        Long studentId = (Long) session.getAttribute("studentId");
 
-    if (studentId == null) {
-        throw new RuntimeException("Please login first");
+        if (studentId == null) {
+            throw new RuntimeException("Please login first");
+        }
+
+        return driveService.checkEligibility(id, studentId);
     }
-
-    return driveService.checkEligibility(id, studentId);
-}
 }

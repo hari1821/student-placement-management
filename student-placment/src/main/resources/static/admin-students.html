@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<aside class="admin-sidebar">
+
+    <h2>Admin Portal</h2>
+
+    <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-students.html" class="active">Students</a>
+        <a href="admin-companies.html">Companies</a>
+        <a href="admin-drives.html">Placement Drives</a>
+        <a href="admin-applications.html">Applications</a>
+        <a href="#" id="adminLogout">Logout</a>
+    </nav>
+
+</aside>
+
+<main class="admin-main">
+
+    <h1>Student Management</h1>
+
+    <section class="admin-panel">
+
+        <h2>Registered Students</h2>
+
+        <input
+            type="text"
+            id="studentSearch"
+            placeholder="Search by name, roll number or email"
+        >
+
+        <br><br>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Graduation Year</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminStudentsTable">
+                    <tr><td colspan="6">Loading students...</td></tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

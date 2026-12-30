@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<aside class="admin-sidebar">
+
+    <h2>Admin Portal</h2>
+
+    <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-students.html">Students</a>
+        <a href="admin-companies.html">Companies</a>
+        <a href="admin-drives.html">Placement Drives</a>
+        <a href="admin-applications.html" class="active">Applications</a>
+        <a href="#" id="adminLogout">Logout</a>
+    </nav>
+
+</aside>
+
+<main class="admin-main">
+
+    <h1>Application Management</h1>
+
+    <section class="admin-panel">
+
+        <h2>Student Placement Applications</h2>
+
+        <p>
+            Review student applications and update their recruitment status.
+        </p>
+
+        <br>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Student</th>
+                        <th>Roll Number</th>
+                        <th>Company</th>
+                        <th>Job Role</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminApplicationsTable">
+                    <tr><td colspan="7">Loading applications...</td></tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

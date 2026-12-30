@@ -1,15 +1,37 @@
 package com.mits.student_placment.dto;
 
+import jakarta.validation.constraints.*;
+
 public class StudentProfileRequest {
 
+    @Pattern(regexp = "^[6-9][0-9]{9}$",
+             message = "Enter a valid 10-digit mobile number")
     private String phone;
+
+    @Size(max = 50, message = "Department name is too long")
     private String department;
+
+    @Min(value = 2024, message = "Invalid graduation year")
+    @Max(value = 2100, message = "Invalid graduation year")
     private Integer graduationYear;
+
+    @DecimalMin(value = "0.0", message = "CGPA cannot be negative")
+    @DecimalMax(value = "10.0", message = "CGPA cannot exceed 10")
     private Double cgpa;
+
+    @Min(value = 0, message = "Backlogs cannot be negative")
     private Integer backlogs;
+
+    @Size(max = 1000, message = "Skills description is too long")
     private String skills;
+
+    @Size(max = 500, message = "LinkedIn URL is too long")
     private String linkedinUrl;
+
+    @Size(max = 500, message = "GitHub URL is too long")
     private String githubUrl;
+
+    @Size(max = 1000, message = "Resume URL is too long")
     private String resumeUrl;
 
     public String getPhone() {

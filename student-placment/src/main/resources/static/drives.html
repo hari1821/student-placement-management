@@ -1,25 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Placement Opportunities</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Drives</title>
+
+    <link rel="stylesheet" href="css/student-pages.css">
+
 </head>
 
 <body>
 
-    <div class="container">
+<header class="page-header">
 
-        <h1>Available Placement Drives</h1>
+    <h2>Student Placement Portal</h2>
 
-        <div id="driveList"></div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">My Profile</a>
+        <a href="drives.html">Placement Drives</a>
+        <a href="companies.html">Companies</a>
+        <a href="applications.html">My Applications</a>
+        <a href="#" id="logoutButton">Logout</a>
+    </nav>
+
+</header>
+
+
+<main class="page-container">
+
+    <h1>Available Placement Drives</h1>
+
+    <p>Explore opportunities and apply for eligible companies.</p>
+
+    <section class="content-panel">
+
+        <div class="section-title">
+
+            <h2>Search Opportunities</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search job title..."
+            >
+
+        </div>
 
         <p id="driveMessage"></p>
 
-        <a href="dashboard.html">Back to Dashboard</a>
+    </section>
 
-    </div>
+    <br>
 
-    <script src="js/script.js"></script>
+    <section class="drive-grid" id="drivesContainer">
+
+        <p>Loading placement drives...</p>
+
+    </section>
+
+</main>
+
+
+<script src="js/drives.js"></script>
 
 </body>
-</html>
+
+</html>                                 

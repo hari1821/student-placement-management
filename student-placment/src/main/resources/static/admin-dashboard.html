@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<aside class="admin-sidebar">
+
+    <h2>Admin Portal</h2>
+
+    <nav>
+        <a href="admin-dashboard.html" class="active">Dashboard</a>
+        <a href="admin-students.html">Students</a>
+        <a href="admin-companies.html">Companies</a>
+        <a href="admin-drives.html">Placement Drives</a>
+        <a href="admin-applications.html">Applications</a>
+        <a href="#" id="adminLogout">Logout</a>
+    </nav>
+
+</aside>
+
+<main class="admin-main">
+
+    <header class="admin-topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Placement Management Overview</p>
+        </div>
+        <strong>Administrator</strong>
+    </header>
+
+    <section class="admin-card-grid">
+
+        <div class="admin-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Companies</h3>
+            <p id="totalCompanies">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Drives</h3>
+            <p id="totalDrives">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Open Drives</h3>
+            <p id="openDrives">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Applications</h3>
+            <p id="totalApplications">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Shortlisted</h3>
+            <p id="shortlistedApplications">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Selected</h3>
+            <p id="selectedApplications">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Rejected</h3>
+            <p id="rejectedApplications">0</p>
+        </div>
+
+    </section>
+
+    <section class="admin-panel">
+
+        <h2>Quick Actions</h2>
+
+        <p>
+            <a href="admin-companies.html">Manage Companies</a>
+        </p>
+
+        <br>
+
+        <p>
+            <a href="admin-drives.html">Create Placement Drive</a>
+        </p>
+
+        <br>
+
+        <p>
+            <a href="admin-applications.html">Manage Applications</a>
+        </p>
+
+    </section>
+
+</main>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

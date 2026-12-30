@@ -1,6 +1,10 @@
 package com.mits.student_placment.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "companies")
@@ -10,18 +14,26 @@ public class Company {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Company name is required")
+    @Size(min = 2, max = 100, message = "Company name must be between 2 and 100 characters")
     private String companyName;
 
+    @Size(max = 100, message = "Industry cannot exceed 100 characters")
     private String industry;
 
+    @Size(max = 150, message = "Location cannot exceed 150 characters")
     private String location;
 
+    @Size(max = 255, message = "Website URL is too long")
     private String website;
 
+    @Size(max = 2000, message = "Description cannot exceed 2000 characters")
     private String description;
 
+    @Email(message = "Enter a valid HR email address")
     private String hrEmail;
 
+    @Pattern(regexp = "^[6-9][0-9]{9}$", message = "Enter a valid 10-digit Indian phone number")
     private String contactNumber;
 
     public Company() {

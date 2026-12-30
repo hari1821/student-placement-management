@@ -2,69 +2,169 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Dashboard</title>
+    <title>Student Dashboard | Placement Portal</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
+    <link rel="stylesheet" href="css/dashboard.css">
 </head>
 
 <body>
 
-    <header>
+    <aside class="sidebar">
 
-        <h1>Student Placement Portal</h1>
+        <h2>Placement Portal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
             <a href="profile.html">My Profile</a>
+            <a href="drives.html">Placement Drives</a>
             <a href="companies.html">Companies</a>
+            <a href="applications.html">My Applications</a>
             <a href="#" id="logoutButton">Logout</a>
-            <a href="drives.html">Placement Opportunities</a>
-            
         </nav>
 
-    </header>
+    </aside>
 
-    <div class="dashboard-container">
+    <main class="main-content">
 
-        <h2>Welcome, <span id="studentName">Student</span>!</h2>
+        <header class="topbar">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p>Manage your placement activities</p>
+            </div>
 
-        <p>Your placement dashboard</p>
+            <div class="student-welcome">
+                Welcome, <strong id="studentName">Student</strong>
+            </div>
+        </header>
 
-        <div class="dashboard-card">
+        <section class="welcome-section">
+            <h2>Welcome back, <span id="welcomeName">Student</span>!</h2>
+            <p>Track your placement journey and explore new opportunities.</p>
+        </section>
 
-            <h3>Student Profile</h3>
+        <!-- Statistics -->
 
-            <p><b>Full Name:</b> <span id="name"></span></p>
+        <section class="stats-container">
 
-            <p><b>Roll Number:</b> <span id="rollNumber"></span></p>
+            <div class="stat-card">
+                <h3>Available Drives</h3>
+                <p id="totalDrives">0</p>
+            </div>
 
-            <p><b>Email:</b> <span id="email"></span></p>
+            <div class="stat-card">
+                <h3>My Applications</h3>
+                <p id="totalApplications">0</p>
+            </div>
 
-            <p><b>Department:</b> <span id="department"></span></p>
+            <div class="stat-card">
+                <h3>Shortlisted</h3>
+                <p id="shortlistedApplications">0</p>
+            </div>
 
-        </div>
+            <div class="stat-card">
+                <h3>Selected</h3>
+                <p id="selectedApplications">0</p>
+            </div>
 
-        <div class="dashboard-card">
+        </section>
 
-            <h3>Placement Activities</h3>
+        <!-- Student Profile -->
 
-            <p>Available Placement Drives: Coming Soon</p>
+        <section class="content-card">
 
-            <p>Applied Companies: Coming Soon</p>
+            <div class="section-heading">
+                <h2>My Profile</h2>
+                <a href="profile.html">Edit Profile</a>
+            </div>
 
-            <p>Application Status: Coming Soon</p>
+            <div class="profile-grid">
 
-        </div>
+                <div>
+                    <span>Full Name</span>
+                    <strong id="name">Loading...</strong>
+                </div>
 
-    </div>
+                <div>
+                    <span>Roll Number</span>
+                    <strong id="rollNumber">Loading...</strong>
+                </div>
 
-    <script src="js/script.js"></script>
+                <div>
+                    <span>Email</span>
+                    <strong id="email">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>Department</span>
+                    <strong id="department">Loading...</strong>
+                </div>
+
+                <div>
+                    <span>CGPA</span>
+                    <strong id="cgpa">Not updated</strong>
+                </div>
+
+                <div>
+                    <span>Backlogs</span>
+                    <strong id="backlogs">Not updated</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Applications -->
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h2>Recent Applications</h2>
+                <a href="applications.html">View All</a>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Package</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentApplications">
+
+                        <tr>
+                            <td colspan="4">Loading applications...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="quick-links">
+
+            <a href="drives.html">Explore Placement Drives</a>
+
+            <a href="companies.html">Explore Companies</a>
+
+            <a href="profile.html">Update My Profile</a>
+
+        </section>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
 
 </body>
 

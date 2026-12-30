@@ -4,65 +4,80 @@
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Login</title>
+    <title>Student Login | MITS Placement Portal</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/portal.css">
 
 </head>
 
 <body>
 
-    <header>
+    <nav class="navbar">
 
-        <h1>Student Placement Portal</h1>
+        <div class="logo">
+            <span>MITS</span> Placement Portal
+        </div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="register.html">Register</a>
-            <a href="login.html">Login</a>
-        </nav>
+        <a href="index.html" class="back-link">Home</a>
 
-    </header>
+    </nav>
 
-    <div class="register-container">
+    <section class="auth-container">
 
-        <h2>Student Login</h2>
+        <div class="auth-card">
 
-        <p>Login to your placement account</p>
+            <h1>Welcome Back!</h1>
 
-        <form id="loginForm">
+            <p class="auth-description">
+                Login to access your student placement dashboard.
+            </p>
 
-            <label>Email Address</label>
+            <form id="studentLoginForm">
 
-            <input type="email"
-                   id="loginEmail"
-                   placeholder="Enter your email"
-                   required>
+                <div class="form-group">
 
-            <label>Password</label>
+                    <label>Email Address</label>
 
-            <input type="password"
-                   id="loginPassword"
-                   placeholder="Enter your password"
-                   required>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required>
 
-            <button type="submit">Login</button>
+                </div>
 
-        </form>
+                <div class="form-group">
 
-        <p id="loginMessage"></p>
+                    <label>Password</label>
 
-        <p>
-            Don't have an account?
-            <a href="register.html">Register here</a>
-        </p>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required>
 
-    </div>
+                </div>
 
-    <script src="js/script.js"></script>
+                <button type="submit" class="primary-btn full-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="message" class="message"></p>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="js/auth.js"></script>
 
 </body>
 

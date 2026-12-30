@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Placement Drives</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<aside class="admin-sidebar">
+
+    <h2>Admin Portal</h2>
+
+    <nav>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <a href="admin-students.html">Students</a>
+        <a href="admin-companies.html">Companies</a>
+        <a href="admin-drives.html" class="active">Placement Drives</a>
+        <a href="admin-applications.html">Applications</a>
+        <a href="#" id="adminLogout">Logout</a>
+    </nav>
+
+</aside>
+
+<main class="admin-main">
+
+    <h1>Placement Drive Management</h1>
+
+    <section class="admin-panel">
+
+        <h2>Create Placement Drive</h2>
+
+        <form id="driveForm" class="admin-form">
+
+            <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" id="jobTitle" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="driveDescription" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Company</label>
+                <select id="companyId" required>
+                    <option value="">Select Company</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Package (LPA)</label>
+                <input type="number" id="packageLpa"
+                       min="0.01" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Minimum CGPA</label>
+                <input type="number" id="minimumCgpa"
+                       min="0" max="10" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Allowed Department</label>
+                <input type="text" id="allowedDepartment"
+                       placeholder="CSE" required>
+            </div>
+
+            <div class="form-group">
+                <label>Maximum Backlogs</label>
+                <input type="number" id="maxBacklogs"
+                       min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Application Deadline</label>
+                <input type="date" id="applicationDeadline" required>
+            </div>
+
+            <div class="form-group">
+                <label>Drive Status</label>
+                <select id="driveStatus">
+                    <option value="OPEN">OPEN</option>
+                    <option value="CLOSED">CLOSED</option>
+                </select>
+            </div>
+
+            <button type="submit">Create Drive</button>
+
+        </form>
+
+    </section>
+
+    <section class="admin-panel">
+
+        <h2>All Placement Drives</h2>
+
+        <div class="admin-filter-row">
+
+            <input
+                type="text"
+                id="driveSearch"
+                placeholder="Search job title or company..."
+                class="admin-search"
+            >
+
+            <select id="driveStatusFilter">
+                <option value="ALL">All Drives</option>
+                <option value="OPEN">Open Drives</option>
+                <option value="CLOSED">Closed Drives</option>
+            </select>
+
+            <input
+                type="number"
+                id="minimumPackageFilter"
+                placeholder="Minimum package (LPA)"
+                min="0"
+            >
+
+        </div>
+
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Package</th>
+                        <th>Min CGPA</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminDrivesTable">
+                    <tr>
+                        <td colspan="8">Loading...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

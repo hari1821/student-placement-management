@@ -1,38 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Placement Management</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <title>MITS Placement Portal</title>
+
+    <link rel="stylesheet" href="css/portal.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Student Placement Portal</h1>
-        <nav>
-            <nav>
+    <nav class="navbar">
 
-    <a href="index.html">Home</a>
+        <div class="logo">
+            <span>MITS</span> Placement Portal
+        </div>
 
-    <a href="register.html">Register</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="login.html">Student Login</a>
+            <a href="admin-login.html">Admin</a>
+            <a href="register.html" class="nav-button">Register</a>
+        </div>
 
-    <a href="login.html">Login</a>
-
-</nav>
-        </nav>
-    </header>
+    </nav>
 
     <section class="hero">
-        <h2>Welcome to Student Placement Management System</h2>
-        <p>Connect students with career opportunities.</p>
-        <button onclick="window.location.href='register.html'">
-    Get Started
-</button>
+
+        <div class="hero-content">
+
+            <span class="tagline">YOUR CAREER STARTS HERE</span>
+
+            <h1>
+                Find Your Dream Job.
+                <span>Build Your Future.</span>
+            </h1>
+
+            <p>
+                Welcome to the MITS Student Placement Management System.
+                Discover placement opportunities, apply for jobs,
+                and track your recruitment journey.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="register.html" class="primary-btn">
+                    Get Started
+                </a>
+
+                <a href="login.html" class="secondary-btn">
+                    Student Login
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <h2>Placement Portal</h2>
+
+            <div class="feature">
+                <span>01</span>
+                <div>
+                    <h3>Explore Opportunities</h3>
+                    <p>Discover available placement drives.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span>02</span>
+                <div>
+                    <h3>Apply for Jobs</h3>
+                    <p>Apply to eligible companies.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span>03</span>
+                <div>
+                    <h3>Track Applications</h3>
+                    <p>Monitor your application status.</p>
+                </div>
+            </div>
+
+        </div>
+
     </section>
 
-    <script src="js/script.js"></script>
+    <section class="about" id="about">
+
+        <h2>Everything You Need for Placements</h2>
+
+        <p class="section-description">
+            A centralized platform connecting students, companies,
+            and placement administrators.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="info-card">
+                <h3>Student Dashboard</h3>
+                <p>Manage your profile and placement activities.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Company Information</h3>
+                <p>Explore companies and their recruitment opportunities.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Placement Drives</h3>
+                <p>Find suitable jobs based on your eligibility.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Application Tracking</h3>
+                <p>View your application and selection status.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 MITS Student Placement Management System</p>
+    </footer>
 
 </body>
+
 </html>
