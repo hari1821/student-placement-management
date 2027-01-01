@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Resume Management</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <style>
+        .resume-container {
+            padding: 30px;
+        }
+
+        .resume-container input {
+            padding: 12px;
+            width: 300px;
+            max-width: 100%;
+            margin: 15px 0;
+        }
+
+        .resume-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .resume-table th,
+        .resume-table td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .resume-table button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="resume-container">
+
+    <h1>Student Resume Management</h1>
+
+    <input
+        type="text"
+        id="resumeSearch"
+        placeholder="Search by name, roll number or email"
+    >
+
+    <table class="resume-table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Email</th>
+                <th>Resume</th>
+            </tr>
+        </thead>
+
+        <tbody id="resumeStudentsTable"></tbody>
+
+    </table>
+
+    <p id="resumeAdminMessage"></p>
+
+    <button onclick="location.href='admin-dashboard.html'">
+        Back to Admin Dashboard
+    </button>
+
+</div>
+
+<script src="js/admin-resumes.js"></script>
+
+</body>
+</html>

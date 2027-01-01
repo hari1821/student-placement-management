@@ -1,7 +1,5 @@
 package com.mits.student_placment.model;
 
-import com.mits.student_placment.StudentPlacmentApplication;
-
 import jakarta.persistence.*;
 
 @Entity
@@ -13,64 +11,18 @@ public class student {
     private Long id;
 
     private String fullName;
+
     private Double cgpa;
 
-private Integer backlogs;
+    private Integer backlogs;
 
-private String skills;
+    private String skills;
 
-private String linkedinUrl;
+    private String linkedinUrl;
 
-private String githubUrl;
+    private String githubUrl;
 
-private String resumeUrl;
-public Double getCgpa() {
-    return cgpa;
-}
-
-public void setCgpa(Double cgpa) {
-    this.cgpa = cgpa;
-}
-
-public Integer getBacklogs() {
-    return backlogs;
-}
-
-public void setBacklogs(Integer backlogs) {
-    this.backlogs = backlogs;
-}
-
-public String getSkills() {
-    return skills;
-}
-
-public void setSkills(String skills) {
-    this.skills = skills;
-}
-
-public String getLinkedinUrl() {
-    return linkedinUrl;
-}
-
-public void setLinkedinUrl(String linkedinUrl) {
-    this.linkedinUrl = linkedinUrl;
-}
-
-public String getGithubUrl() {
-    return githubUrl;
-}
-
-public void setGithubUrl(String githubUrl) {
-    this.githubUrl = githubUrl;
-}
-
-public String getResumeUrl() {
-    return resumeUrl;
-}
-
-public void setResumeUrl(String resumeUrl) {
-    this.resumeUrl = resumeUrl;
-}
+    private String resumeUrl;
 
     @Column(unique = true)
     private String rollNumber;
@@ -86,11 +38,8 @@ public void setResumeUrl(String resumeUrl) {
 
     private String passwordHash;
 
-    // Default constructor
     public student() {
     }
-
-    // Getters and Setters
 
     public Long getId() {
         return id;
@@ -106,6 +55,54 @@ public void setResumeUrl(String resumeUrl) {
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
+    }
+
+    public Double getCgpa() {
+        return cgpa;
+    }
+
+    public void setCgpa(Double cgpa) {
+        this.cgpa = cgpa;
+    }
+
+    public Integer getBacklogs() {
+        return backlogs;
+    }
+
+    public void setBacklogs(Integer backlogs) {
+        this.backlogs = backlogs;
+    }
+
+    public String getSkills() {
+        return skills;
+    }
+
+    public void setSkills(String skills) {
+        this.skills = skills;
+    }
+
+    public String getLinkedinUrl() {
+        return linkedinUrl;
+    }
+
+    public void setLinkedinUrl(String linkedinUrl) {
+        this.linkedinUrl = linkedinUrl;
+    }
+
+    public String getGithubUrl() {
+        return githubUrl;
+    }
+
+    public void setGithubUrl(String githubUrl) {
+        this.githubUrl = githubUrl;
+    }
+
+    public String getResumeUrl() {
+        return resumeUrl;
+    }
+
+    public void setResumeUrl(String resumeUrl) {
+        this.resumeUrl = resumeUrl;
     }
 
     public String getRollNumber() {

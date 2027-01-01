@@ -1,6 +1,8 @@
 package com.mits.student_placment.service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
 
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -10,7 +12,6 @@ import com.mits.student_placment.repository.StudentRepository;
 import com.mits.student_placment.dto.StudentProfileRequest;
 import com.mits.student_placment.dto.StudentRegistrationRequest;
 import com.mits.student_placment.dto.StudentResponse;
-import com.mits.student_placment.dto.StudentProfileRequest;
 
 @Service
 public class StudentService {
@@ -18,14 +19,14 @@ public class StudentService {
     private final StudentRepository studentRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public StudentService(StudentRepository studentRepository,
-                          PasswordEncoder passwordEncoder) {
+    public StudentService(
+            StudentRepository studentRepository,
+            PasswordEncoder passwordEncoder) {
 
         this.studentRepository = studentRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Register student
     public StudentResponse registerStudent(StudentRegistrationRequest request) {
 
         if (studentRepository.existsByEmail(request.getEmail())) {
@@ -46,36 +47,109 @@ public class StudentService {
         student.setGraduationYear(request.getGraduationYear());
 
         student.setPasswordHash(
-            passwordEncoder.encode(request.getPassword())
+                passwordEncoder.encode(request.getPassword())
         );
 
         student savedStudent = studentRepository.save(student);
 
         return convertToResponse(savedStudent);
     }
+
     public StudentResponse updateStudentProfile(
-        Long id, StudentProfileRequest request) {
+            Long id,
+            StudentProfileRequest request) {
 
-    student student = studentRepository.findById(id)
-            .orElseThrow(() ->
-                new RuntimeException("Student not found"));
+        student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found"));
 
-    student.setPhone(request.getPhone());
-    student.setDepartment(request.getDepartment());
-    student.setGraduationYear(request.getGraduationYear());
-    student.setCgpa(request.getCgpa());
-    student.setBacklogs(request.getBacklogs());
-    student.setSkills(request.getSkills());
-    student.setLinkedinUrl(request.getLinkedinUrl());
-    student.setGithubUrl(request.getGithubUrl());
-    student.setResumeUrl(request.getResumeUrl());
+        student.setPhone(request.getPhone());
+        student.setDepartment(request.getDepartment());
+        student.setGraduationYear(request.getGraduationYear());
+        student.setCgpa(request.getCgpa());
+        student.setBacklogs(request.getBacklogs());
+        student.setSkills(request.getSkills());
+        student.setLinkedinUrl(request.getLinkedinUrl());
+        student.setGithubUrl(request.getGithubUrl());
 
-    student updatedStudent = studentRepository.save(student);
+        student updatedStudent = studentRepository.save(student);
 
-    return convertToResponse(updatedStudent);
-}
+        return convertToResponse(updatedStudent);
+    }
 
-    // Student login verification
+    public void updateResumeUrl(Long id, String filename) {
+
+        student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found"));
+
+        student.setResumeUrl(filename);
+
+        studentRepository.save(student);
+    }
+
+    public String getResumeUrl(Long id) {
+
+        student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found"));
+
+        return student.getResumeUrl();
+    }
+
+    public String getStudentName(Long id) {
+
+        student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found"));
+
+        return student.getFullName();
+    }
+
+    public Map<String, Object> getProfileCompletion(Long id) {
+
+        student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found"));
+
+        List<String> missingFields = new ArrayList<>();
+
+        check(student.getFullName(), "Full name", missingFields);
+        check(student.getPhone(), "Phone", missingFields);
+        check(student.getDepartment(), "Department", missingFields);
+        check(student.getGraduationYear(), "Graduation year", missingFields);
+        check(student.getCgpa(), "CGPA", missingFields);
+        check(student.getBacklogs(), "Backlogs", missingFields);
+        check(student.getSkills(), "Skills", missingFields);
+        check(student.getLinkedinUrl(), "LinkedIn URL", missingFields);
+        check(student.getGithubUrl(), "GitHub URL", missingFields);
+        check(student.getResumeUrl(), "Resume", missingFields);
+
+        int totalFields = 10;
+        int completedFields = totalFields - missingFields.size();
+
+        int percentage = (completedFields * 100) / totalFields;
+
+        return Map.of(
+                "completionPercentage", percentage,
+                "completedFields", completedFields,
+                "totalFields", totalFields,
+                "missingFields", missingFields
+        );
+    }
+
+    private void check(
+            Object value,
+            String field,
+            List<String> missingFields) {
+
+        if (value == null ||
+                (value instanceof String && ((String) value).isBlank())) {
+
+            missingFields.add(field);
+        }
+    }
+
     public StudentResponse loginStudent(String email, String password) {
 
         student student = studentRepository.findByEmail(email);
@@ -85,8 +159,8 @@ public class StudentService {
         }
 
         boolean passwordMatches = passwordEncoder.matches(
-            password,
-            student.getPasswordHash()
+                password,
+                student.getPasswordHash()
         );
 
         if (!passwordMatches) {
@@ -96,7 +170,6 @@ public class StudentService {
         return convertToResponse(student);
     }
 
-    // Get all students
     public List<StudentResponse> getAllStudents() {
 
         return studentRepository.findAll()
@@ -105,7 +178,6 @@ public class StudentService {
                 .toList();
     }
 
-    // Get student by ID
     public StudentResponse getStudentById(Long id) {
 
         return studentRepository.findById(id)
@@ -113,23 +185,22 @@ public class StudentService {
                 .orElse(null);
     }
 
-    // Convert Student to safe response
     private StudentResponse convertToResponse(student student) {
 
-    return new StudentResponse(
-        student.getId(),
-        student.getFullName(),
-        student.getRollNumber(),
-        student.getEmail(),
-        student.getDepartment(),
-        student.getPhone(),
-        student.getGraduationYear(),
-        student.getCgpa(),
-        student.getBacklogs(),
-        student.getSkills(),
-        student.getLinkedinUrl(),
-        student.getGithubUrl(),
-        student.getResumeUrl()
-    );
-}
+        return new StudentResponse(
+                student.getId(),
+                student.getFullName(),
+                student.getRollNumber(),
+                student.getEmail(),
+                student.getDepartment(),
+                student.getPhone(),
+                student.getGraduationYear(),
+                student.getCgpa(),
+                student.getBacklogs(),
+                student.getSkills(),
+                student.getLinkedinUrl(),
+                student.getGithubUrl(),
+                student.getResumeUrl()
+        );
+    }
 }

@@ -1,17 +1,20 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    loadProfile();
+    loadStudentProfile();
+    loadProfileCompletion();
 
     document.getElementById("profileForm")
         .addEventListener("submit", updateProfile);
 
-    document.getElementById("logoutButton")
-        .addEventListener("click", logoutStudent);
+    document.getElementById("uploadResumeButton")
+        .addEventListener("click", uploadResume);
+
+    document.getElementById("downloadResumeButton")
+        .addEventListener("click", downloadResume);
 
 });
 
-
-async function loadProfile() {
+async function loadStudentProfile() {
 
     try {
 
@@ -19,7 +22,7 @@ async function loadProfile() {
             credentials: "same-origin"
         });
 
-        if (response.status === 401 || response.status === 403) {
+        if (response.status === 401) {
             window.location.href = "login.html";
             return;
         }
@@ -63,49 +66,33 @@ async function loadProfile() {
         document.getElementById("githubUrl").value =
             student.githubUrl || "";
 
-        document.getElementById("resumeUrl").value =
-            student.resumeUrl || "";
-
     } catch (error) {
 
-        console.error(error);
-
-        showMessage("Unable to load profile.", "red");
+        document.getElementById("profileMessage").textContent =
+            error.message;
 
     }
 
 }
 
-
 async function updateProfile(event) {
 
     event.preventDefault();
 
+    const message = document.getElementById("profileMessage");
+
     const profile = {
 
-        phone: document.getElementById("phone").value.trim(),
-
-        department: document.getElementById("department").value.trim(),
-
+        phone: document.getElementById("phone").value,
+        department: document.getElementById("department").value,
         graduationYear: Number(
             document.getElementById("graduationYear").value
         ),
-
-        cgpa: Number(
-            document.getElementById("cgpa").value
-        ),
-
-        backlogs: Number(
-            document.getElementById("backlogs").value
-        ),
-
-        skills: document.getElementById("skills").value.trim(),
-
-        linkedinUrl: document.getElementById("linkedinUrl").value.trim(),
-
-        githubUrl: document.getElementById("githubUrl").value.trim(),
-
-        resumeUrl: document.getElementById("resumeUrl").value.trim()
+        cgpa: Number(document.getElementById("cgpa").value),
+        backlogs: Number(document.getElementById("backlogs").value),
+        skills: document.getElementById("skills").value,
+        linkedinUrl: document.getElementById("linkedinUrl").value,
+        githubUrl: document.getElementById("githubUrl").value
 
     };
 
@@ -115,65 +102,192 @@ async function updateProfile(event) {
 
             method: "PUT",
 
+            credentials: "same-origin",
+
             headers: {
                 "Content-Type": "application/json"
             },
-
-            credentials: "same-origin",
 
             body: JSON.stringify(profile)
 
         });
 
-        const result = await response.json().catch(() => ({}));
+        const result = await response.json();
 
         if (!response.ok) {
 
-            const errorMessage =
-                result.message || result.error || "Profile update failed.";
-
-            throw new Error(errorMessage);
+            throw new Error(
+                result.message || "Profile update failed"
+            );
 
         }
 
-        showMessage("Profile updated successfully!", "green");
+        message.textContent = "Profile updated successfully!";
+        message.style.color = "green";
+
+        loadProfileCompletion();
 
     } catch (error) {
 
-        console.error(error);
-
-        showMessage(error.message, "red");
+        message.textContent = error.message;
+        message.style.color = "red";
 
     }
 
 }
 
+async function uploadResume() {
 
-function showMessage(message, color) {
+    const fileInput = document.getElementById("resumeFile");
+    const message = document.getElementById("resumeMessage");
 
-    const messageElement =
-        document.getElementById("profileMessage");
+    const file = fileInput.files[0];
 
-    messageElement.textContent = message;
-    messageElement.style.color = color;
-    messageElement.style.marginTop = "20px";
+    if (!file) {
+
+        message.textContent = "Please select a PDF file.";
+        message.style.color = "red";
+        return;
+
+    }
+
+    if (file.type !== "application/pdf" ||
+        !file.name.toLowerCase().endsWith(".pdf")) {
+
+        message.textContent = "Only PDF files are allowed.";
+        message.style.color = "red";
+        return;
+
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        message.textContent = "Maximum file size is 5 MB.";
+        message.style.color = "red";
+        return;
+
+    }
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    try {
+
+        const response = await fetch("/api/students/me/resume", {
+
+            method: "POST",
+
+            credentials: "same-origin",
+
+            body: formData
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Resume upload failed");
+        }
+
+        message.textContent = result.message;
+        message.style.color = "green";
+
+        fileInput.value = "";
+
+        loadProfileCompletion();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+    }
 
 }
 
+async function downloadResume() {
 
-async function logoutStudent(event) {
+    const message = document.getElementById("resumeMessage");
 
-    event.preventDefault();
+    try {
 
-    const response = await fetch("/api/students/logout", {
-        method: "POST",
-        credentials: "same-origin"
-    });
+        const response = await fetch("/api/students/me/resume", {
+            credentials: "same-origin"
+        });
 
-    if (response.ok) {
-        window.location.href = "login.html";
-    } else {
-        alert("Logout failed.");
+        if (!response.ok) {
+
+            const result = await response.json();
+
+            throw new Error(
+                result.message || "Resume download failed"
+            );
+
+        }
+
+        const blob = await response.blob();
+
+        const url = window.URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "my-resume.pdf";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        window.URL.revokeObjectURL(url);
+
+        message.textContent = "Resume downloaded successfully.";
+        message.style.color = "green";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+    }
+
+}
+
+async function loadProfileCompletion() {
+
+    try {
+
+        const response = await fetch(
+            "/api/students/me/profile-completion",
+            {
+                credentials: "same-origin"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to calculate profile completion");
+        }
+
+        const result = await response.json();
+
+        document.getElementById("completionText").textContent =
+            result.completionPercentage + "% Completed";
+
+        document.getElementById("completionBar").style.width =
+            result.completionPercentage + "%";
+
+        document.getElementById("missingFields").textContent =
+            result.missingFields.length > 0
+                ? "Missing: " + result.missingFields.join(", ")
+                : "Congratulations! Your profile is complete.";
+
+    } catch (error) {
+
+        document.getElementById("completionText").textContent =
+            error.message;
+
     }
 
 }

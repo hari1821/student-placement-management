@@ -37,7 +37,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
             return true;
         }
 
-        // Disable temporary admin setup endpoint
+        // Disable temporary admin setup
         if (path.equals("/api/admin/setup")) {
             response.sendError(403, "Admin setup is disabled");
             return false;
@@ -47,6 +47,8 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
         boolean studentEndpoint =
                 path.equals("/api/students/me") ||
                 path.equals("/api/students/logout") ||
+                path.equals("/api/students/me/resume") ||
+                path.equals("/api/students/me/profile-completion") ||
                 path.equals("/api/applications/my") ||
                 path.matches("/api/applications/apply/\\d+") ||
                 path.matches("/api/drives/\\d+/eligibility");
@@ -73,7 +75,8 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
                 path.equals("/api/applications/") ||
                 path.matches("/api/applications/\\d+/status") ||
                 path.equals("/api/students") ||
-                path.equals("/api/students/");
+                path.equals("/api/students/") ||
+                path.matches("/api/students/\\d+/resume");
 
         boolean managementOperation =
                 method.equals("POST") ||
@@ -102,7 +105,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
             return true;
         }
 
-        // Public GET endpoints: company and drive browsing
+        // Public GET browsing
         if (method.equals("GET") &&
             (path.startsWith("/api/companies") ||
              path.startsWith("/api/drives"))) {
@@ -110,7 +113,6 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
             return true;
         }
 
-        // Deny unknown API endpoints by default
         response.sendError(403, "Access denied");
         return false;
     }
