@@ -49,6 +49,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
                 path.equals("/api/students/logout") ||
                 path.equals("/api/students/me/resume") ||
                 path.equals("/api/students/me/profile-completion") ||
+                path.equals("/api/students/me/recommended-drives") ||
                 path.equals("/api/applications/my") ||
                 path.matches("/api/applications/apply/\\d+") ||
                 path.matches("/api/drives/\\d+/eligibility");

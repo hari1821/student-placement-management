@@ -1,109 +1,166 @@
 package com.mits.student_placment.service;
 
-import com.mits.student_placment.dto.ApplicationResponse;
-import com.mits.student_placment.model.*;
-import com.mits.student_placment.repository.*;
-
-import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.mits.student_placment.dto.ApplicationResponse;
+import com.mits.student_placment.model.student;
+import com.mits.student_placment.model.PlacementDrive;
+import com.mits.student_placment.model.PlacementApplication;
+import com.mits.student_placment.model.ApplicationStatus;
+
+import com.mits.student_placment.repository.StudentRepository;
+import com.mits.student_placment.repository.PlacementDriveRepository;
+import com.mits.student_placment.repository.PlacementApplicationRepository;
 
 @Service
 public class PlacementApplicationService {
 
-    private final PlacementApplicationRepository applicationRepository;
     private final StudentRepository studentRepository;
     private final PlacementDriveRepository driveRepository;
+    private final PlacementApplicationRepository applicationRepository;
     private final PlacementDriveService driveService;
+    private final EmailNotificationService emailNotificationService;
 
     public PlacementApplicationService(
-            PlacementApplicationRepository applicationRepository,
             StudentRepository studentRepository,
             PlacementDriveRepository driveRepository,
-            PlacementDriveService driveService) {
+            PlacementApplicationRepository applicationRepository,
+            PlacementDriveService driveService,
+            EmailNotificationService emailNotificationService) {
 
-        this.applicationRepository = applicationRepository;
         this.studentRepository = studentRepository;
         this.driveRepository = driveRepository;
+        this.applicationRepository = applicationRepository;
         this.driveService = driveService;
+        this.emailNotificationService = emailNotificationService;
     }
 
-    // Apply for a placement drive
+    // ==========================================
+    // APPLY FOR A PLACEMENT DRIVE
+    // ==========================================
+
+    @Transactional
     public ApplicationResponse applyForDrive(Long studentId, Long driveId) {
 
         student student = studentRepository.findById(studentId)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found"));
 
         PlacementDrive drive = driveRepository.findById(driveId)
-                .orElseThrow(() -> new RuntimeException("Placement drive not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Placement drive not found"));
 
-        if (applicationRepository
-                .existsByStudent_IdAndPlacementDrive_Id(studentId, driveId)) {
+        // Check duplicate application
+        boolean alreadyApplied =
+                applicationRepository
+                        .existsByStudent_IdAndPlacementDrive_Id(
+                                studentId, driveId);
 
-            throw new RuntimeException("You have already applied for this drive");
+        if (alreadyApplied) {
+            throw new IllegalArgumentException(
+                    "You have already applied for this drive");
         }
 
-        var eligibility = driveService.checkEligibility(driveId, studentId);
+        // Check eligibility
+        boolean eligible =
+                driveService.checkEligibility(driveId, studentId)
+                        .isEligible();
 
-        if (!eligibility.isEligible()) {
-            throw new RuntimeException(eligibility.getMessage());
+        if (!eligible) {
+            throw new IllegalArgumentException(
+                    "You are not eligible for this placement drive");
         }
 
-        PlacementApplication application = new PlacementApplication();
+        // Create application
+        PlacementApplication application =
+                new PlacementApplication();
 
         application.setStudent(student);
         application.setPlacementDrive(drive);
         application.setApplicationDate(LocalDateTime.now());
         application.setStatus(ApplicationStatus.APPLIED);
 
-        PlacementApplication saved =
+        PlacementApplication savedApplication =
                 applicationRepository.save(application);
 
-        return convertToResponse(saved);
+        // Send confirmation email
+        emailNotificationService.sendApplicationConfirmation(
+                student.getEmail(),
+                student.getFullName(),
+                drive.getJobTitle()
+        );
+
+        return convertToResponse(savedApplication);
     }
 
-    // Get applications of a particular student
+    // ==========================================
+    // GET STUDENT'S APPLICATIONS
+    // ==========================================
+
     public List<ApplicationResponse> getMyApplications(Long studentId) {
 
-        if (!studentRepository.existsById(studentId)) {
-            throw new RuntimeException("Student not found");
-        }
+        List<PlacementApplication> applications =
+                applicationRepository
+                        .findByStudent_IdOrderByApplicationDateDesc(
+                                studentId);
 
-        return applicationRepository
-                .findByStudent_IdOrderByApplicationDateDesc(studentId)
-                .stream()
+        return applications.stream()
                 .map(this::convertToResponse)
-                .toList();
+                .collect(Collectors.toList());
     }
 
-    // Admin: Get all applications
+    // ==========================================
+    // GET ALL APPLICATIONS (ADMIN)
+    // ==========================================
+
     public List<ApplicationResponse> getAllApplications() {
 
         return applicationRepository.findAll()
                 .stream()
                 .map(this::convertToResponse)
-                .toList();
+                .collect(Collectors.toList());
     }
 
-    // Admin: Update application status
+    // ==========================================
+    // UPDATE APPLICATION STATUS (ADMIN)
+    // ==========================================
+
+    @Transactional
     public ApplicationResponse updateStatus(
-            Long applicationId, ApplicationStatus status) {
+            Long applicationId,
+            ApplicationStatus status) {
 
         PlacementApplication application =
                 applicationRepository.findById(applicationId)
                         .orElseThrow(() ->
-                                new RuntimeException("Application not found"));
+                                new RuntimeException(
+                                        "Application not found"));
 
         application.setStatus(status);
 
-        PlacementApplication updated =
+        PlacementApplication updatedApplication =
                 applicationRepository.save(application);
 
-        return convertToResponse(updated);
+        // Send status update email
+        emailNotificationService.sendStatusNotification(
+                updatedApplication.getStudent().getEmail(),
+                updatedApplication.getStudent().getFullName(),
+                updatedApplication.getPlacementDrive().getJobTitle(),
+                updatedApplication.getStatus().name()
+        );
+
+        return convertToResponse(updatedApplication);
     }
 
-    // Convert entity into response DTO
+    // ==========================================
+    // CONVERT ENTITY TO RESPONSE DTO
+    // ==========================================
+
     private ApplicationResponse convertToResponse(
             PlacementApplication application) {
 
@@ -112,7 +169,8 @@ public class PlacementApplicationService {
                 application.getStudent().getFullName(),
                 application.getStudent().getRollNumber(),
                 application.getPlacementDrive().getJobTitle(),
-                application.getPlacementDrive().getCompany().getCompanyName(),
+                application.getPlacementDrive()
+                        .getCompany().getCompanyName(),
                 application.getPlacementDrive().getPackageLpa(),
                 application.getApplicationDate(),
                 application.getStatus()

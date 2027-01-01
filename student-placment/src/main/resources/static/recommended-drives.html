@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Placement Drives</title>
+    <link rel="stylesheet" href="css/student-pages.css">
+
+    <style>
+        .recommendation-container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .recommendation-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .recommendation-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .recommendation-card button {
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .recommendation-card button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="recommendation-container">
+
+    <h1>Recommended Placement Drives</h1>
+
+    <p>
+        These placement drives match your academic eligibility.
+    </p>
+
+    <div id="recommendationMessage"></div>
+
+    <div id="recommendationList"></div>
+
+    <button onclick="location.href='dashboard.html'">
+        Back to Dashboard
+    </button>
+
+</div>
+
+<script src="js/recommended-drives.js"></script>
+
+</body>
+</html>
